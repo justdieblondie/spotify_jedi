@@ -1,0 +1,12 @@
+colorama
+joblib
+mediapipe
+numpy
+opencv-python
+protobuf
+psutil
+PyOpenGL
+PySide6
+python-dotenv
+scikit-learn
+spotipy
