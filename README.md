@@ -1,12 +1,13 @@
 # Spotify Jedi v4
 
 Desktop application for controlling Spotify with hand gestures recognized from a webcam feed.
+This app require Premium Spotify account to use official Spotify API.
 
 The app uses:
 - `MediaPipe` for hand landmark detection
 - a local `scikit-learn` gesture classifier
 - `PySide6` + `OpenGL` for the desktop UI
-- `Spotipy` for Spotify Web API control
+- `Spotipy` for Spotify Web API control 
 
 ## What It Does
 
@@ -15,7 +16,7 @@ The camera image is captured in real time, processed in a background thread, and
 - previous track
 - pause
 - play
-- volume up / volume down
+- volume up / volume down - currentlt broken and didn't bother to fix it 
 - add current track to liked songs
 
 The application also renders a live camera preview, HUD overlays, optional hand landmarks, deadzone visualization, MediaPipe mode info, and optional gesture debug panels.
@@ -109,15 +110,15 @@ Keyboard shortcuts:
 - `D`: toggle deadzone rectangle
 - `R`: reset pinky drawing path
 - `H`: show or hide history panel
-- `S`: arm or disarm middle-finger shutdown
+- `S`: arm or disarm middle-finger machine shutdown
 - `P`: enable or disable pinky drawing
 - `M`: toggle ML gesture debug
-- `V`: enable or disable volume gestures
+- `V`: enable or disable volume gestures (disabled by default)
 - `G`: switch MediaPipe model complexity between light and heavy
 
 ## Notes And Safety
 
-- Do not commit your `.env` file. It contains Spotify credentials.
+- Do not commit or share your `.env` file. It contains Spotify credentials.
 - `ENABLE_MIDDLE_FINGER_SHUTDOWN=True` can shut down the computer immediately. Keep it disabled unless you really want that behavior.
 - This app depends on an active Spotify device and valid Spotify authorization.
 - Webcam quality, lighting, GPU/driver behavior, and trained model quality strongly affect recognition accuracy.
@@ -126,19 +127,9 @@ Keyboard shortcuts:
 
 Important files and folders:
 - `jedi.py`: main application
-- `jedi.bat`: Windows launcher
 - `requirements.txt`: Python dependencies
 - `gesture_model/`: trained classifier, scaler, and label encoder
 - `gesture_data/`: training dataset
-
-## Publishing This Repository
-
-Before making the repo public:
-1. Remove secrets from `.env` and keep `.env` untracked.
-2. Verify that you have the right to publish everything in `gesture_data/` and `gesture_model/`.
-3. Include the license for your own code.
-4. Keep in mind that third-party packages keep their own licenses.
-5. Review Spotify's developer policies before distributing the app to other users.
 
 ## Third-Party Software
 
